@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Culbertson | Nebraska Community Hospital Profiles</title>
+<style>
+:root{
+  color-scheme: light;
+  --navy:#1B2C4E;      /* NHA primary navy: headings, dots, primary button */
+  --text:#2A3242;
+  --muted:#5A6271;
+  --page:#FFFFFF;
+  --panel:#F1F2F4;     /* map background */
+  --land:#FFFFFF;
+  --border:#8E959F;    /* area borders */
+  --faint:#CDD1D6;     /* rules */
+  --ghost:#E1E4E8;     /* county lines under the towns layer */
+  --metro:#DCE1E8;     /* merged Omaha / Lincoln shapes */
+  --hl:#22B3DE;        /* the one highlight color (NHA blue) */
+  --hl-fill:#22B3DE;
+  --hl-line:#1B2C4E;
+  --up:#6E8B1C;        /* shade of NHA green */
+  --down:#E9473D;      /* NHA red */
+  --flat:#D9A21B;
+  --next:#4F6F8F;      /* second-nearest text */
+  --halo:#FFFFFF;
+  --link:#1B4F8A;
+}
+.logo-dark{display:none !important}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --navy:#C9D6EE; --text:#E3E6EB; --muted:#A3AAB5; --page:#15181D; --panel:#1E2228;
+    --land:#262B33; --border:#6E7682; --faint:#3A4049; --ghost:#323841; --metro:#36404E;
+    --hl-fill:rgba(34,179,222,.35); --hl-line:#5CCBEC; --halo:#262B33; --link:#8EC3F0; --up:#A9C24A; --down:#F0675E; --flat:#E6B84A; --next:#9DB4CC;
+  }
+  .logo-light{display:none !important}
+  .logo-dark{display:block !important}
+}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;background:var(--page);color:var(--text);
+  font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif;line-height:1.45}
+h1,h2,h3,.sans{font-family:Arial,Helvetica,sans-serif}
+a{color:var(--link)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--hl-line);outline-offset:2px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+
+.mocknote{border-bottom:1px dashed var(--border);background:var(--panel);font-size:.85rem;color:var(--muted)}
+.mocknote .wrap{padding-top:6px;padding-bottom:6px}
+
+header.site{border-bottom:1px solid var(--faint)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:12px}
+.sitename{font-family:Arial,Helvetica,sans-serif;font-weight:bold;color:var(--navy);font-size:1.05rem;text-decoration:none}
+.by{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted);text-decoration:none}
+.by img{height:16px;width:auto;display:block}
+
+.intro{padding-top:22px}
+h1{font-size:1.7rem;line-height:1.2;color:var(--navy);margin:0 0 6px}
+.lede{margin:0;max-width:68ch;font-size:1.05rem}
+
+.search{margin:18px 0 6px}
+.search label{display:block;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:.9rem;color:var(--navy);margin-bottom:5px}
+.search .row{display:flex;gap:8px;flex-wrap:wrap}
+.search input{flex:1 1 360px;min-width:0;max-width:560px;font:inherit;font-size:1rem;padding:8px 10px;
+  border:1px solid var(--border);border-radius:3px;background:var(--land);color:var(--text)}
+button,.btn{font:inherit;font-size:.95rem;padding:8px 14px;border-radius:3px;cursor:pointer;
+  border:1px solid var(--border);background:var(--page);color:var(--text)}
+button.primary{background:var(--navy);border-color:var(--navy);color:var(--page)}
+.hint{font-size:.85rem;color:var(--muted);margin:6px 0 0}
+
+.main{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:28px;margin-top:22px;align-items:start}
+h2{font-size:1.05rem;color:var(--navy);margin:0 0 8px}
+fieldset.layers{border:0;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}
+fieldset.layers legend{float:left;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:.9rem;margin-right:6px;padding:0;color:var(--navy)}
+fieldset.layers label{font-size:.95rem;white-space:nowrap;cursor:pointer}
+fieldset.layers input{margin:0 4px 0 0;vertical-align:-1px;accent-color:var(--navy)}
+.layer-select{display:none}
+
+.mapbox{position:relative;border:1px solid var(--faint);background:var(--panel)}
+.mapbox svg{display:block;width:100%;height:auto}
+.land{fill:var(--land);stroke:var(--border);stroke-width:1}
+.area{fill:var(--land);stroke:var(--border);stroke-width:.6;stroke-linejoin:round;cursor:pointer}
+.area.cd{stroke-width:1}
+.area.metro{fill:var(--metro);stroke:var(--border);stroke-width:.8}
+.area:hover,.area.on{fill:var(--hl-fill);stroke:var(--hl-line);stroke-width:1.6}
+.hlshape{fill:var(--hl-fill);stroke:var(--hl-line);stroke-width:1.6;stroke-linejoin:round;pointer-events:none}
+.faintco{fill:none;stroke:var(--ghost);stroke-width:.5;pointer-events:none}
+.stateline{fill:none;stroke:var(--border);stroke-width:1;pointer-events:none}
+.dot{fill:var(--navy);stroke:var(--land);stroke-width:.6;cursor:pointer}
+.dothit{fill:transparent;cursor:pointer}
+.dotg:hover .dot{fill:var(--hl);stroke:var(--hl-line);stroke-width:1}
+.lbl{font-family:Arial,Helvetica,sans-serif;font-size:10.5px;fill:var(--text);paint-order:stroke;stroke:var(--halo);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.lbl.metro{font-weight:bold;fill:var(--navy)}
+.lbl.cdnum{font-size:18px;font-weight:bold;fill:var(--navy)}
+.vec{vector-effect:non-scaling-stroke}
+.tip{position:absolute;pointer-events:none;background:var(--page);border:1px solid var(--border);
+  padding:3px 7px;font-size:.85rem;white-space:nowrap;display:none;color:var(--text)}
+.tip small{display:block;color:var(--muted);font-size:.78rem}
+.below{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:6px;font-size:.85rem;color:var(--muted)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.sw{display:inline-block;width:14px;height:10px;border:1px solid var(--border);background:var(--metro)}
+.ld{display:inline-block;border-radius:50%;background:var(--navy)}
+
+aside section{border-top:1px solid var(--faint);padding-top:12px;margin-bottom:18px}
+aside section:first-child{border-top:0;padding-top:0}
+aside p,aside ul{margin:0;font-size:.95rem}
+aside ul{padding-left:18px}
+aside li{margin-bottom:4px}
+.browse{list-style:none;padding:0 !important}
+.browse li{margin-bottom:2px}
+
+footer{margin-top:36px;border-top:1px solid var(--faint);font-size:.88rem;color:var(--muted)}
+footer .wrap{padding-top:14px;padding-bottom:28px}
+.emergency{font-family:Arial,Helvetica,sans-serif;font-weight:bold;color:var(--text);font-size:.95rem;margin:0 0 10px}
+.flinks{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0 0 10px;padding:0;list-style:none}
+.attrib{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0}
+.attrib img{height:18px;width:auto}
+
+@media (max-width:820px){
+  .main{grid-template-columns:1fr;gap:18px}
+  h1{font-size:1.4rem}
+  .by span{display:none}
+}
+@media (max-width:600px){
+  .wrap{padding:0 14px}
+  header.site .wrap{padding-top:10px;padding-bottom:8px}
+  .sitename{font-size:.92rem}
+  .by img{height:12px}
+  .search input{flex-basis:100%;max-width:none}
+  .search .row button{flex:1}
+  fieldset.layers{display:none}
+  .layer-select{display:flex;gap:8px;align-items:center;margin-bottom:8px;font-size:.95rem}
+  .layer-select select{font:inherit;padding:6px 8px;border:1px solid var(--border);border-radius:3px;background:var(--page);color:var(--text);flex:1}
+  .layer-select label{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:.9rem;color:var(--navy)}
+}
+
+/* profile page */
+.hc-name em,.htable em{font-style:italic;font-weight:normal}
+.back{margin:18px 0 6px;font-size:.95rem}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:center}
+h1{font-size:2.1rem;margin-bottom:2px}
+.kind{margin:0 0 8px;color:var(--muted);font-size:1.05rem}
+.locbox{margin:0;border:1px solid var(--faint);background:var(--panel);padding:8px}
+.locator{display:block;width:100%;height:auto}
+.loc-land{fill:var(--land)}
+.loc-co path{fill:none;stroke:var(--ghost);stroke-width:.6}
+.loc-state{fill:none;stroke:var(--border);stroke-width:1.2}
+.loc-ring{fill:none;stroke:var(--hl);stroke-width:3}
+.loc-dot{fill:var(--hl);stroke:var(--navy);stroke-width:1}
+.loc-lbl{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:30px;fill:var(--navy);paint-order:stroke;stroke:var(--land);stroke-width:6px}
+.loc-ref{fill:var(--muted)}
+.loc-reflbl{font-family:Arial,Helvetica,sans-serif;font-size:22px;fill:var(--muted);paint-order:stroke;stroke:var(--land);stroke-width:3px}
+
+.block{border-top:2px solid var(--navy);margin-top:30px;padding-top:12px}
+.block h2{font-size:1.35rem;margin:0 0 14px}
+.pop{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.pop-num{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:3.6rem;line-height:1;color:var(--navy)}
+.pop-lbl{color:var(--muted);font-size:.95rem;margin-bottom:4px}
+.trend{display:flex;align-items:center;gap:6px;font-size:1.05rem}
+.trend svg{width:20px;height:20px;flex:none}
+.trend.down svg{fill:var(--down)} .trend.up svg{fill:var(--up)} .trend.flat svg{fill:var(--flat)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.stat{border:1px solid var(--faint);padding:12px 14px}
+.stat-num{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:1.9rem;color:var(--navy);line-height:1.1}
+.stat-lbl{color:var(--text);font-size:.98rem}
+
+details.more{margin-top:14px}
+details.more summary{cursor:pointer;color:var(--link);text-decoration:underline;font-size:1rem;display:inline-block;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"+ ";text-decoration:none;display:inline-block;width:1em}
+details.more[open] summary::before{content:"\2212  "}
+table{border-collapse:collapse;width:100%;max-width:820px;margin-top:10px;font-size:.95rem}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--faint);vertical-align:top}
+thead th{font-family:Arial,Helvetica,sans-serif;font-size:.82rem;color:var(--muted);font-weight:bold;border-bottom:1px solid var(--border)}
+tbody th{font-weight:normal}
+.dtable .v{text-align:right;font-weight:bold;color:var(--navy);white-space:nowrap;width:5.5em}
+.dtable .n{color:var(--muted);white-space:nowrap;width:14em}
+.flag{display:inline-block;margin-left:8px;font-size:.75rem;color:var(--muted);border:1px solid var(--faint);padding:0 5px;border-radius:3px;white-space:nowrap}
+.src{font-size:.85rem;color:var(--muted);margin:10px 0 0;max-width:80ch}
+.small-note{margin:12px 0 0;padding:8px 12px;border-left:4px solid var(--navy);background:#f3f6f9;font-size:.95rem;max-width:80ch}
+.subst{background:#92D9EE;margin-top:20px;padding:14px 16px;border-radius:4px}
+.subst .stats{margin-top:12px}
+.subst .stat{background:#fff}
+.subst-lbl{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:1.15rem;color:var(--navy);margin:0 0 4px}
+.subst-txt{margin:0;font-size:.95rem;max-width:80ch}
+.subst .src{color:var(--text)}
+
+.hcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hc{border:1px solid var(--faint);padding:12px 14px}
+.hc h3{font-family:Arial,Helvetica,sans-serif;font-size:.85rem;color:var(--muted);margin:0 0 8px;font-weight:bold}
+.hc p{margin:0}
+.hc-name{font-family:Arial,Helvetica,sans-serif;font-weight:bold;color:var(--navy);font-size:1.08rem;line-height:1.25}
+.hc-place{font-size:.95rem}
+.hc-dist{margin-top:8px !important;font-size:1rem}
+.hc-dist strong{font-family:Arial,Helvetica,sans-serif;font-size:1.35rem;color:var(--navy)}
+.hc-dist span{color:var(--text)}
+.hc-next{margin-top:10px !important;padding-top:8px;border-top:1px dashed var(--faint);font-size:.86rem;color:var(--next)}
+.hc-nextlbl{font-weight:bold}
+.htable td .sub{display:block;color:var(--muted);font-size:.86rem}
+.htable td.next{color:var(--next)}
+.htable td.next .sub{color:var(--next)}
+
+@media (max-width:820px){
+  .top{grid-template-columns:1fr}
+  .locbox{max-width:420px}
+}
+@media (max-width:600px){
+  h1{font-size:1.7rem}
+  .pop-num{font-size:3rem}
+  .hcs{grid-template-columns:1fr}
+  .stats{gap:6px}
+  .stat{padding:8px}
+  .stat-num{font-size:1.35rem}
+  .stat-lbl{font-size:.85rem;line-height:1.25}
+  .dtable .n{display:none}
+  .htable thead{display:none}
+  .htable tr{display:block;border-bottom:1px solid var(--faint);padding:6px 0}
+  .htable th,.htable td{display:block;border:0;padding:2px 0}
+  .htable td.next::before{content:"Next nearest: ";font-weight:bold}
+}
+.gap{white-space:nowrap}
+.gap-red{color:var(--down)}
+.gap-bold{font-weight:bold}
+.gap-l{font-size:1.15em}
+.gap-xl{font-size:1.35em}
+.dtable tr.grp th{font-family:Arial,Helvetica,sans-serif;font-weight:bold;color:var(--navy);padding-top:16px;border-bottom:1px solid var(--border)}
+.loc-hl{fill:var(--hl-fill);stroke:var(--hl-line);stroke-width:1.5;stroke-linejoin:round}
+.loc-zip path{fill:none;stroke:var(--faint);stroke-width:.8}
+.loc-metro{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:26px;fill:var(--muted);paint-order:stroke;stroke:var(--land);stroke-width:5px}
+</style>
+</head>
+<body>
+
+
+<header class="site"><div class="wrap">
+  <a class="sitename" href="../nha_landing.html">Nebraska Community Hospital Profiles</a>
+  <a class="by" href="#"><span>From the</span>
+    <img class="logo-light" src="assets/nha_logo_blue.png" alt="Nebraska Hospital Association">
+    <img class="logo-dark" src="assets/nha_logo_white.png" alt="Nebraska Hospital Association">
+  </a>
+</div></header>
+
+<main class="wrap profile">
+  <p class="back"><a href="../nha_landing.html?layer=town">Back to the Nebraska map</a></p><p class="back"><a href="legislative_district-31044.html">Go to Legislative District 44</a></p>
+
+  <div class="top">
+    <div>
+      <h1>Culbertson</h1>
+      <p class="kind">Town in Nebraska</p>
+      <p class="lede">Who lives in Culbertson and how far residents travel for key health care services.</p>
+    </div>
+    <figure class="locbox"><svg class="locator" viewBox="0 0 667.0 312.2" role="img" aria-label="Map of Nebraska showing where Culbertson is"><path class="loc-land" d="M155.9,305.9L155.9,205.9L6.0,206.0L6.0,6.1L422.0,6.3L426.1,13.2L427.9,13.0L435.0,17.5L440.5,18.9L445.2,22.0L448.4,22.2L454.9,28.9L456.8,29.8L464.1,28.6L467.7,24.4L468.7,20.3L471.0,19.4L476.3,21.2L482.9,21.9L488.5,20.3L492.2,21.4L496.5,20.3L501.2,21.5L503.7,19.3L507.3,20.7L511.3,19.4L512.6,20.6L516.9,21.0L518.0,21.8L518.5,25.2L523.0,26.6L524.4,29.0L535.8,30.2L537.2,32.1L537.0,34.1L539.0,34.2L541.3,32.8L548.8,35.8L549.8,39.6L554.6,39.5L557.4,40.6L556.0,45.8L558.1,48.7L561.0,50.4L562.1,54.5L563.4,55.6L568.1,54.1L571.6,57.9L573.6,58.2L575.8,57.1L579.5,57.8L580.3,58.7L580.7,61.5L578.2,65.4L577.9,71.0L581.1,74.3L581.8,77.6L584.5,80.7L584.9,83.2L582.2,85.1L583.1,89.5L585.9,92.9L589.0,94.8L588.5,101.0L589.4,102.2L591.3,102.1L592.6,103.2L591.1,106.2L592.3,106.7L593.1,105.5L594.6,105.3L595.4,106.2L595.2,108.4L599.5,109.0L598.3,112.0L598.9,114.1L597.1,116.0L598.5,119.3L600.9,121.3L601.1,124.1L604.3,126.5L603.2,130.4L601.2,132.4L603.7,135.7L600.1,137.3L602.0,140.9L600.3,144.8L603.0,148.1L602.3,152.8L606.1,155.5L607.4,151.8L609.2,152.2L609.7,155.0L607.7,157.2L608.3,158.5L612.0,159.9L613.9,159.7L615.1,161.0L613.9,166.9L614.5,169.2L612.4,171.6L614.7,174.0L617.5,174.3L618.6,175.5L618.7,177.2L616.5,178.8L615.7,178.2L616.3,176.2L614.6,176.3L615.8,182.8L614.6,186.0L615.6,187.7L619.3,187.3L621.1,188.7L620.7,189.5L618.8,189.4L617.9,190.7L619.5,197.3L618.0,200.1L619.7,202.6L619.1,206.0L622.0,208.6L621.2,212.9L623.4,217.0L620.6,219.7L621.6,227.9L617.9,231.4L617.8,234.1L620.2,235.9L620.9,238.4L625.2,240.4L627.9,245.5L626.0,248.8L626.9,253.3L631.0,254.0L632.0,252.9L632.1,250.5L633.2,249.9L634.9,251.5L634.5,254.4L631.6,255.6L632.0,259.0L634.8,262.0L634.7,265.3L637.4,271.5L637.2,272.7L635.1,273.9L634.8,275.1L638.3,274.8L642.0,276.4L642.7,280.0L648.3,281.9L648.9,283.4L648.2,287.6L651.4,290.3L652.0,292.6L654.6,294.2L652.5,300.3L653.1,302.3L654.7,303.5L657.9,303.2L661.0,306.2Z"/><g class="loc-co"><path d="M333.0,97.6L367.8,97.4L367.9,132.1L333.0,132.1Z"/><path d="M161.0,166.7L160.9,131.9L204.3,131.9L204.2,166.6Z"/><path d="M154.8,105.3L159.2,105.3L159.3,96.5L202.7,97.0L202.8,131.9L154.7,132.0Z"/><path d="M202.7,97.0L246.2,97.4L246.5,132.1L202.8,131.9Z"/><path d="M472.4,201.5L506.7,201.5L506.7,236.3L472.4,236.3Z"/><path d="M403.3,201.5L403.6,166.8L437.9,166.8L437.9,201.5Z"/><path d="M256.2,166.8L256.3,132.2L290.8,132.2L290.8,166.8Z"/><path d="M294.7,21.6L294.7,6.3L365.4,6.4L365.2,25.7L359.0,28.2L356.2,27.9L353.4,29.0L351.8,30.8L349.8,31.0L348.8,32.6L344.2,34.4L338.0,33.9L335.1,32.7L331.2,33.5L320.7,31.0L319.9,29.3L311.9,28.9L309.0,27.3L305.4,27.6L301.1,26.2L299.5,25.3L298.7,23.1L297.5,23.4Z"/><path d="M403.0,132.1L437.6,132.0L437.6,166.8L403.1,166.8Z"/><path d="M246.2,97.4L289.5,97.6L289.7,132.2L246.5,132.1Z"/><path d="M515.3,167.7L515.4,131.9L541.3,131.9L541.3,160.5L536.9,162.0L533.1,164.8L530.0,164.9L526.3,167.4L520.9,168.5L519.4,167.6Z"/><path d="M541.1,201.6L541.3,160.8L548.1,162.2L553.3,161.2L557.2,163.6L561.2,162.6L567.3,163.2L577.6,169.7L578.6,174.7L581.0,176.5L582.9,179.7L581.8,182.8L585.1,188.5L585.9,194.6L583.7,197.9L585.3,201.7L583.0,201.7L583.0,204.6L581.5,204.7L574.4,204.6L574.4,201.7Z"/><path d="M292.9,236.1L292.8,201.5L352.6,201.5L352.5,236.2L353.3,236.2L353.2,239.1L351.0,238.4L340.8,238.5L332.1,236.2Z"/><path d="M472.5,236.3L506.7,236.3L506.7,271.1L472.6,271.1Z"/><path d="M57.3,162.4L57.7,105.9L109.1,105.6L109.1,127.5L110.0,131.9L112.2,131.9L112.1,162.3Z"/><path d="M404.9,271.1L438.9,271.1L438.9,305.9L405.0,305.9Z"/><path d="M506.7,97.1L506.7,71.0L532.9,71.0L532.9,79.7L547.6,79.7L547.5,97.1Z"/><path d="M302.5,262.3L311.0,262.3L311.0,236.2L332.1,236.2L336.3,237.7L336.4,271.1L302.5,271.0Z"/><path d="M109.0,124.7L109.1,105.6L154.8,105.3L154.7,132.0L160.9,131.9L161.0,166.7L155.7,166.7L155.6,184.0L114.1,184.0L114.2,166.7L112.1,166.6L112.2,131.9L110.0,131.9Z"/><path d="M155.9,205.8L216.0,205.8L216.1,236.4L155.9,236.4Z"/><path d="M337.4,306.0L337.3,271.1L371.0,271.1L371.1,306.0Z"/><path d="M573.9,166.8L613.9,166.9L614.5,169.2L612.4,171.6L614.7,174.0L617.9,174.5L618.7,177.2L616.5,178.8L615.7,178.2L616.3,176.2L614.6,176.3L615.8,182.8L614.9,187.1L584.7,187.2L582.1,184.2L581.8,182.6L583.0,180.0L582.2,178.1L578.6,174.7L577.7,169.9Z"/><path d="M294.8,271.2L337.3,271.1L337.4,306.0L295.1,306.0Z"/><path d="M532.9,79.7L533.1,62.4L533.1,30.0L536.6,30.7L537.0,34.1L539.0,34.2L541.3,32.8L548.8,35.8L549.8,39.6L554.6,39.5L557.4,40.6L556.0,45.8L558.1,48.7L561.4,51.0L561.9,53.7L555.1,53.7L554.8,79.8Z"/><path d="M367.8,97.4L402.4,97.3L402.5,132.1L367.9,132.1Z"/><path d="M289.5,97.6L333.0,97.6L333.0,132.1L289.7,132.2Z"/><path d="M6.1,166.8L6.1,136.4L57.2,136.2L57.2,166.7Z"/><path d="M333.7,33.1L344.2,34.4L348.8,32.6L349.8,31.0L351.8,30.8L353.4,29.0L356.2,27.9L359.0,28.2L365.2,25.7L365.2,27.9L366.1,27.9L366.2,62.7L367.0,62.7L366.9,97.4L334.9,97.6Z"/><path d="M371.0,271.1L404.9,271.1L405.0,305.9L371.1,306.0Z"/><path d="M6.0,206.0L6.1,166.8L56.6,166.7L56.3,205.9Z"/><path d="M155.9,271.2L155.9,236.4L208.8,236.4L209.0,271.1Z"/><path d="M472.8,306.0L472.8,271.1L506.7,271.1L506.6,306.0Z"/><path d="M6.1,136.4L6.1,106.0L57.7,105.9L57.2,136.2Z"/><path d="M497.9,62.3L498.0,21.1L501.2,21.5L503.7,19.3L507.3,20.7L511.3,19.4L512.6,20.6L517.9,21.6L518.5,25.2L523.0,26.6L524.4,29.0L529.4,29.0L533.1,30.0L532.9,71.0L506.7,71.0L506.7,62.3Z"/><path d="M365.2,25.7L365.4,6.4L422.0,6.3L426.1,13.2L427.9,13.0L436.2,17.9L436.5,30.1L428.2,28.6L424.5,29.6L415.7,28.2L410.2,25.3L406.3,25.8L402.2,23.4L398.6,23.4L396.2,21.5L392.8,21.8L387.0,16.5Z"/><path d="M574.4,204.6L583.0,204.6L583.0,201.7L585.3,201.7L586.9,203.5L590.6,204.4L593.1,206.7L598.3,204.4L601.4,201.0L605.0,199.6L610.1,200.9L612.1,200.1L617.5,200.3L619.6,202.4L619.1,206.0L621.9,208.3L621.3,213.7L623.4,216.6L623.0,218.2L620.5,220.1L621.6,227.8L574.4,227.8Z"/><path d="M6.1,106.0L6.0,6.1L47.1,6.1L47.2,27.7L48.9,27.7L49.0,62.4L51.6,62.4L51.6,97.1L54.8,97.1L54.8,105.8Z"/><path d="M574.4,253.9L574.4,227.8L621.6,227.8L617.9,231.4L617.8,234.1L620.2,235.9L620.9,238.4L625.2,240.4L627.9,245.5L626.0,248.8L626.6,253.0L630.9,253.8Z"/><path d="M438.9,305.9L438.9,271.1L472.8,271.1L472.8,306.0Z"/><path d="M583.8,197.0L585.9,194.6L584.7,187.2L614.9,187.1L619.9,187.5L621.1,188.7L620.7,189.5L618.8,189.4L617.9,190.7L619.5,197.3L618.2,200.8L612.1,200.1L610.1,200.9L605.0,199.6L601.4,201.0L598.3,204.4L593.1,206.7L590.6,204.4L587.9,204.0L585.9,202.5Z"/><path d="M113.3,201.4L114.1,201.4L114.1,184.0L155.6,184.0L155.9,205.9L113.3,205.9Z"/><path d="M575.9,137.8L600.1,137.9L602.0,140.9L600.3,144.8L603.0,148.1L602.3,152.8L606.1,155.5L607.4,151.8L609.2,152.2L609.7,155.0L607.7,157.2L608.3,158.5L612.0,159.9L613.9,159.7L615.1,161.0L613.9,166.9L584.5,166.9L584.5,162.5L581.7,162.5L581.7,161.1L580.2,161.0L580.2,159.6L578.8,159.6L578.8,158.1L577.3,158.1L577.3,156.7L576.6,156.7Z"/><path d="M214.4,201.4L214.5,166.7L291.9,166.8L291.8,201.5L292.8,201.5L292.9,236.1L216.1,236.4L216.0,201.4Z"/><path d="M438.2,236.3L438.8,218.2L443.2,213.1L446.7,210.7L448.4,207.7L452.7,205.2L458.6,198.9L467.9,194.7L472.2,188.8L472.4,236.3Z"/><path d="M365.2,25.7L387.0,16.5L392.8,21.8L396.2,21.5L398.6,23.4L402.2,23.4L406.3,25.8L410.2,25.3L415.7,28.2L424.5,29.6L428.2,28.6L436.5,30.1L436.9,97.3L366.9,97.4L367.0,62.7L366.2,62.7L366.1,27.9L365.2,27.9Z"/><path d="M405.3,201.5L438.2,201.5L438.2,236.3L405.3,236.3Z"/><path d="M471.8,97.2L506.7,97.1L506.7,131.9L471.9,131.9Z"/><path d="M352.5,236.2L352.6,201.5L405.3,201.5L405.1,237.2L391.3,240.9L366.3,240.3L359.6,239.0L353.7,239.4L353.3,236.2Z"/><path d="M506.7,236.3L506.7,201.5L540.9,201.6L540.9,236.4Z"/><path d="M405.1,236.3L438.6,236.3L438.6,271.1L405.2,271.1Z"/><path d="M155.9,205.8L155.7,166.7L214.5,166.7L214.4,201.4L216.0,201.4L216.0,205.8Z"/><path d="M437.2,114.7L436.9,62.5L471.8,62.4L471.9,114.5Z"/><path d="M472.1,153.6L472.1,131.9L515.4,131.9L515.3,167.7L512.7,166.1L508.7,167.1L506.7,166.4L500.6,169.3L495.2,170.0L489.5,172.9L489.5,166.7L481.6,166.7L481.6,153.5Z"/><path d="M472.3,201.5L472.2,188.6L476.9,182.7L485.0,175.7L488.9,174.8L489.5,172.9L495.2,170.0L500.6,169.3L506.7,166.5L506.7,201.5Z"/><path d="M547.5,97.1L547.6,79.7L554.8,79.8L554.7,78.4L567.9,78.4L582.5,78.5L583.6,79.3L585.0,83.0L582.2,85.1L583.1,89.5L586.3,93.2L588.6,94.1L589.2,95.8L588.3,98.8L588.7,101.4L586.0,101.5L586.0,104.7L567.8,104.6L567.6,97.2Z"/><path d="M208.8,236.4L251.3,236.2L251.4,271.2L209.0,271.1Z"/><path d="M506.7,201.5L506.7,166.4L508.7,167.1L512.7,166.1L515.2,167.7L519.4,167.6L521.1,168.5L526.3,167.4L530.0,164.9L533.1,164.8L536.9,162.0L541.3,160.5L541.1,201.6Z"/><path d="M368.9,201.5L369.3,166.8L403.6,166.8L403.3,201.5Z"/><path d="M437.6,158.1L451.9,158.1L451.9,156.6L456.3,156.6L456.3,155.1L467.9,155.0L468.0,153.6L481.6,153.5L481.4,175.3L467.0,175.3L467.0,176.8L455.4,176.9L455.4,178.3L451.8,178.3L451.8,179.8L438.8,179.7L438.9,166.8L437.6,166.8Z"/><path d="M153.4,27.6L153.6,6.2L294.7,6.3L294.7,28.1L295.9,28.1L295.9,62.8L297.0,62.8L297.0,97.6L156.8,96.5L156.9,61.8L154.8,61.8L154.8,27.6Z"/><path d="M506.6,306.0L506.7,271.1L540.6,271.2L540.5,306.0Z"/><path d="M506.7,271.1L506.7,236.3L540.8,236.4L540.8,271.2Z"/><path d="M251.4,271.2L251.3,236.2L311.0,236.2L311.0,262.3L302.5,262.3L302.5,271.0Z"/><path d="M252.8,305.9L252.8,271.2L294.8,271.2L295.1,306.0Z"/><path d="M56.3,205.9L57.3,162.4L112.1,162.3L112.1,166.6L114.2,166.7L114.1,201.4L113.3,201.4L113.3,205.9Z"/><path d="M210.4,305.9L210.5,271.1L252.8,271.2L252.8,305.9Z"/><path d="M436.5,62.5L436.2,17.9L440.0,18.7L445.2,22.0L448.4,22.2L455.1,29.1L458.4,29.9L464.1,28.6L467.7,24.4L468.7,20.3L471.0,19.4L476.3,21.2L482.9,21.9L488.5,20.3L492.2,21.4L496.5,20.3L498.0,21.1L497.9,62.3Z"/><path d="M554.7,78.4L555.1,53.7L561.9,53.7L564.0,55.7L568.1,54.1L571.6,57.9L573.6,58.2L575.8,57.1L579.5,57.8L580.3,58.7L580.7,61.5L578.2,65.4L577.9,71.0L581.3,74.8L582.5,78.5Z"/><path d="M604.2,280.0L604.2,253.9L631.0,254.0L632.0,252.9L632.1,250.5L633.8,249.9L635.1,252.0L635.0,253.8L631.6,255.6L631.9,258.6L634.8,262.0L634.7,265.3L637.4,272.1L634.8,275.1L638.3,274.8L642.2,276.6L642.7,280.0Z"/><path d="M541.3,160.8L541.3,131.9L575.9,132.0L576.6,156.7L577.3,156.7L577.3,158.1L578.8,158.1L578.8,159.6L580.2,159.6L580.2,161.0L581.7,161.1L581.7,162.5L584.5,162.5L584.5,166.9L572.0,166.8L566.5,162.8L561.2,162.6L557.2,163.6L553.3,161.2L548.1,162.2Z"/><path d="M567.6,132.0L567.6,104.6L586.0,104.7L586.0,101.5L591.8,102.3L592.6,103.6L591.1,105.5L591.5,106.5L594.6,105.3L595.4,106.2L595.2,108.4L599.5,109.0L598.3,112.0L598.9,114.1L597.1,116.0L598.5,119.3L600.9,121.3L601.1,124.1L604.3,126.5L603.2,130.4L601.2,132.4L603.7,135.7L600.8,136.4L600.1,137.9L575.9,137.8L575.9,132.0Z"/><path d="M290.8,166.6L290.8,132.2L368.6,132.1L368.9,201.5L291.8,201.5L291.9,166.8Z"/><path d="M47.1,6.1L100.5,6.2L100.4,27.7L101.9,27.6L101.9,62.2L49.0,62.4L48.9,27.7L47.2,27.7Z"/><path d="M402.4,97.3L437.3,97.3L437.2,132.1L402.5,132.1Z"/><path d="M204.2,166.6L204.3,131.9L256.3,132.2L256.2,166.8Z"/><path d="M540.5,306.0L540.8,253.8L574.4,253.9L574.4,306.1Z"/><path d="M438.6,271.1L438.6,236.3L472.5,236.3L472.6,271.1Z"/><path d="M506.7,97.1L532.8,97.1L532.8,131.9L506.7,131.9Z"/><path d="M294.7,28.1L294.7,21.6L297.5,23.4L298.7,23.1L299.6,25.4L305.4,27.6L309.0,27.3L311.9,28.9L319.9,29.3L320.4,30.9L324.5,32.2L331.2,33.5L333.7,33.1L334.9,97.6L297.0,97.6L297.0,62.8L295.9,62.8L295.9,28.1Z"/><path d="M532.8,131.9L532.8,97.1L567.6,97.2L567.6,132.0Z"/><path d="M336.4,271.1L336.3,237.7L351.2,238.4L356.3,239.7L359.6,239.0L366.3,240.3L371.1,240.1L371.0,271.1Z"/><path d="M608.4,306.1L608.4,280.0L642.7,280.0L648.3,281.9L648.9,283.4L648.2,287.6L651.4,290.3L652.0,292.6L654.5,293.9L652.5,300.3L653.1,302.3L654.7,303.5L657.9,303.2L661.0,306.2Z"/><path d="M51.6,97.1L51.6,62.4L103.7,62.2L104.2,96.9L107.2,96.9L107.5,105.7L54.8,105.8L54.8,97.1Z"/><path d="M471.8,97.2L471.8,62.4L506.7,62.3L506.7,97.1Z"/><path d="M540.8,253.8L540.9,201.6L574.4,201.7L574.4,253.9Z"/><path d="M368.6,166.7L368.6,132.1L403.0,132.1L403.1,166.8Z"/><path d="M574.4,306.1L574.4,280.0L608.4,280.0L608.4,306.1Z"/><path d="M155.9,305.9L155.9,271.2L210.5,271.1L210.4,305.9Z"/><path d="M438.2,219.3L437.9,166.8L438.9,166.8L438.8,179.7L451.7,179.8L451.8,178.3L455.4,178.3L455.4,176.9L467.0,176.8L467.0,175.3L481.4,175.3L481.6,166.7L489.5,166.7L489.5,174.4L485.0,175.7L478.1,181.5L467.9,194.7L458.6,198.9L452.7,205.2L448.4,207.7L446.7,210.7L443.2,213.1Z"/><path d="M371.0,271.1L371.1,240.1L391.5,240.9L405.1,237.2L405.2,271.1Z"/><path d="M574.4,280.0L574.4,253.9L604.2,253.9L604.2,280.0Z"/><path d="M437.6,158.1L437.2,114.7L471.9,114.5L472.1,153.6L468.0,153.6L467.9,155.0L456.3,155.1L456.3,156.6L451.9,156.6L451.9,158.1Z"/><path d="M100.4,27.7L100.5,6.2L153.6,6.2L153.4,27.6L154.8,27.6L154.8,61.8L156.9,61.8L156.8,96.5L159.3,96.5L159.2,105.3L107.5,105.7L107.2,96.9L104.2,96.9L103.7,62.2L101.9,62.2L101.9,27.6Z"/></g><path class="loc-state" d="M155.9,305.9L155.9,205.9L6.0,206.0L6.0,6.1L422.0,6.3L426.1,13.2L427.9,13.0L435.0,17.5L440.5,18.9L445.2,22.0L448.4,22.2L454.9,28.9L456.8,29.8L464.1,28.6L467.7,24.4L468.7,20.3L471.0,19.4L476.3,21.2L482.9,21.9L488.5,20.3L492.2,21.4L496.5,20.3L501.2,21.5L503.7,19.3L507.3,20.7L511.3,19.4L512.6,20.6L516.9,21.0L518.0,21.8L518.5,25.2L523.0,26.6L524.4,29.0L535.8,30.2L537.2,32.1L537.0,34.1L539.0,34.2L541.3,32.8L548.8,35.8L549.8,39.6L554.6,39.5L557.4,40.6L556.0,45.8L558.1,48.7L561.0,50.4L562.1,54.5L563.4,55.6L568.1,54.1L571.6,57.9L573.6,58.2L575.8,57.1L579.5,57.8L580.3,58.7L580.7,61.5L578.2,65.4L577.9,71.0L581.1,74.3L581.8,77.6L584.5,80.7L584.9,83.2L582.2,85.1L583.1,89.5L585.9,92.9L589.0,94.8L588.5,101.0L589.4,102.2L591.3,102.1L592.6,103.2L591.1,106.2L592.3,106.7L593.1,105.5L594.6,105.3L595.4,106.2L595.2,108.4L599.5,109.0L598.3,112.0L598.9,114.1L597.1,116.0L598.5,119.3L600.9,121.3L601.1,124.1L604.3,126.5L603.2,130.4L601.2,132.4L603.7,135.7L600.1,137.3L602.0,140.9L600.3,144.8L603.0,148.1L602.3,152.8L606.1,155.5L607.4,151.8L609.2,152.2L609.7,155.0L607.7,157.2L608.3,158.5L612.0,159.9L613.9,159.7L615.1,161.0L613.9,166.9L614.5,169.2L612.4,171.6L614.7,174.0L617.5,174.3L618.6,175.5L618.7,177.2L616.5,178.8L615.7,178.2L616.3,176.2L614.6,176.3L615.8,182.8L614.6,186.0L615.6,187.7L619.3,187.3L621.1,188.7L620.7,189.5L618.8,189.4L617.9,190.7L619.5,197.3L618.0,200.1L619.7,202.6L619.1,206.0L622.0,208.6L621.2,212.9L623.4,217.0L620.6,219.7L621.6,227.9L617.9,231.4L617.8,234.1L620.2,235.9L620.9,238.4L625.2,240.4L627.9,245.5L626.0,248.8L626.9,253.3L631.0,254.0L632.0,252.9L632.1,250.5L633.2,249.9L634.9,251.5L634.5,254.4L631.6,255.6L632.0,259.0L634.8,262.0L634.7,265.3L637.4,271.5L637.2,272.7L635.1,273.9L634.8,275.1L638.3,274.8L642.0,276.4L642.7,280.0L648.3,281.9L648.9,283.4L648.2,287.6L651.4,290.3L652.0,292.6L654.6,294.2L652.5,300.3L653.1,302.3L654.7,303.5L657.9,303.2L661.0,306.2Z"/><circle class="loc-ref" cx="609.9" cy="180.2" r="5"/><text class="loc-reflbl" x="599.9" y="187.2" text-anchor="end">Omaha</text><circle class="loc-ref" cx="556.7" cy="225.2" r="5"/><text class="loc-reflbl" x="546.7" y="232.2" text-anchor="end">Lincoln</text><circle class="loc-ring" cx="247.0" cy="283.1" r="20"/><circle class="loc-dot" cx="247.0" cy="283.1" r="9"/><text class="loc-lbl" x="277.0" y="293.1" text-anchor="start">Culbertson</text></svg></figure>
+  </div>
+
+  <section class="block">
+    <h2>Demographics</h2>
+    <div class="pop">
+      <div class="pop-num">534</div>
+      <div class="pop-side">
+        <div class="pop-lbl">residents (2020 Census)</div>
+        <div class="trend down"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18 L2 8 H7 V2 H13 V8 H18 Z"/></svg><span>10.2% decrease over past 10 years</span></div>
+      </div>
+    </div>
+<p class="small-note">Figures for small communities are NHA estimates. They reflect population weighted averages of the community and similar communities located within the same local health district.</p>
+
+    <div class="stats">
+      <div class="stat"><div class="stat-num">23.6%</div><div class="stat-lbl">Residents 65 and older</div></div>
+      <div class="stat"><div class="stat-num">24.0%</div><div class="stat-lbl">Children under 18</div></div>
+      <div class="stat"><div class="stat-num">11.7%</div><div class="stat-lbl">People below the poverty level</div></div>
+    </div>
+    <details class="more">
+      <summary>See all demographics</summary>
+      <table class="dtable">
+        <thead><tr><th scope="col">Measure</th><th scope="col" class="v">Value</th></tr></thead>
+        <tbody>
+<tr class="grp"><th scope="colgroup" colspan="2">Age, education and military service</th></tr>
+<tr><th scope="row">Residents 85 and older<span class="flag">Use with caution</span></th><td class="v">3.9%</td></tr>
+<tr><th scope="row">Adults 25+ with a bachelor&#x27;s degree or higher<span class="flag">Use with caution</span></th><td class="v">20.8%</td></tr>
+<tr><th scope="row">Veterans (civilians 18+)<span class="flag">Use with caution</span></th><td class="v">7.8%</td></tr>
+<tr class="grp"><th scope="colgroup" colspan="2">Living situation</th></tr>
+<tr><th scope="row">People 65+ living alone<span class="flag">Use with caution</span></th><td class="v">34.0%</td></tr>
+<tr><th scope="row">Population living in group quarters (incl. nursing facilities)<span class="flag">Use with caution</span></th><td class="v">2.1%</td></tr>
+<tr class="grp"><th scope="colgroup" colspan="2">Economic conditions</th></tr>
+<tr><th scope="row">Children under 18 below the poverty level<span class="flag">Use with caution</span></th><td class="v">11.9%</td></tr>
+<tr><th scope="row">People 65+ below the poverty level<span class="flag">Use with caution</span></th><td class="v">12.3%</td></tr>
+<tr><th scope="row">People below 200% of the poverty level<span class="flag">Use with caution</span></th><td class="v">34.8%</td></tr>
+<tr><th scope="row">Median household income (inflation-adjusted dollars)<span class="flag">Use with caution</span></th><td class="v">$58,427</td></tr>
+<tr><th scope="row">Households receiving SNAP<span class="flag">Use with caution</span></th><td class="v">8.0%</td></tr>
+<tr><th scope="row">Renter households paying 30%+ of income on rent<span class="flag">Use with caution</span></th><td class="v">38.7%</td></tr>
+<tr><th scope="row">Households with no vehicle available<span class="flag">Use with caution</span></th><td class="v">4.1%</td></tr>
+<tr><th scope="row">Households headed by someone 65+ with no vehicle<span class="flag">Use with caution</span></th><td class="v">5.0%</td></tr>
+<tr><th scope="row">Households with a broadband subscription of any type<span class="flag">Use with caution</span></th><td class="v">82.2%</td></tr>
+<tr><th scope="row">Households with no Internet access<span class="flag">Use with caution</span></th><td class="v">12.1%</td></tr>
+<tr class="grp"><th scope="colgroup" colspan="2">Health</th></tr>
+<tr><th scope="row">No health insurance coverage (civilian noninstitutionalized)<span class="flag">Use with caution</span></th><td class="v">7.6%</td></tr>
+<tr><th scope="row">Children under 19 without health insurance<span class="flag">Use with caution</span></th><td class="v">3.5%</td></tr>
+<tr><th scope="row">Adults 19-64 without health insurance<span class="flag">Use with caution</span></th><td class="v">12.8%</td></tr>
+<tr><th scope="row">Medicaid/means-tested public coverage (ACS self-report)<span class="flag">Use with caution</span></th><td class="v">18.4%</td></tr>
+<tr><th scope="row">People with a disability<span class="flag">Use with caution</span></th><td class="v">16.2%</td></tr>
+<tr><th scope="row">People 65+ with a disability<span class="flag">Use with caution</span></th><td class="v">38.7%</td></tr>
+<tr><th scope="row">People 5+ with an ambulatory (walking/climbing) difficulty<span class="flag">Use with caution</span></th><td class="v">8.4%</td></tr>
+<tr><th scope="row">People 65+ with an ambulatory difficulty<span class="flag">Use with caution</span></th><td class="v">21.9%</td></tr>
+<tr class="grp"><th scope="colgroup" colspan="2">Language, race and ethnicity</th></tr>
+<tr><th scope="row">People 5+ who speak English less than &quot;very well&quot;<span class="flag">Use with caution</span></th><td class="v">1.8%</td></tr>
+<tr><th scope="row">Limited English speaking households<span class="flag">Use with caution</span></th><td class="v">1.1%</td></tr>
+<tr><th scope="row">Foreign-born population<span class="flag">Use with caution</span></th><td class="v">2.6%</td></tr>
+<tr><th scope="row">Hispanic or Latino (any race)<span class="flag">Use with caution</span></th><td class="v">9.8%</td></tr>
+        </tbody>
+      </table>
+      <p class="src">U.S. Census Bureau, American Community Survey 2020 to 2024; NHA estimates as noted.</p>
+    </details>
+
+  </section>
+
+  <section class="block">
+    <h2>Nearest Health Care Options</h2>
+    <div class="hcs">
+      <div class="hc">
+        <h3>Nearest hospice</h3>
+        <p class="hc-name">Angels Care Hospice of McCook</p>
+        <p class="hc-dist"><strong>20 miles</strong> <span>20 min drive</span></p>
+        <p class="hc-next"><span class="hc-nextlbl">Next nearest:</span> <em>Hospice provider</em><br>106 miles, 1 hr 46 min drive <span class="gap gap-red gap-bold gap-xl">+5.2x further away</span></p>
+      </div>
+      <div class="hc">
+        <h3>Nearest radiation therapy</h3>
+        <p class="hc-name">Community Hospital</p>
+        <p class="hc-dist"><strong>21 miles</strong> <span>21 min drive</span></p>
+        <p class="hc-next"><span class="hc-nextlbl">Next nearest:</span> Great Plains Health<br>105 miles, 1 hr 45 min drive <span class="gap gap-red gap-bold gap-xl">+5.1x further away</span></p>
+      </div>
+      <div class="hc">
+        <h3>Nearest home health</h3>
+        <p class="hc-name">Angels Care Home Health of McCook</p>
+        <p class="hc-dist"><strong>20 miles</strong> <span>20 min drive</span></p>
+        <p class="hc-next"><span class="hc-nextlbl">Next nearest:</span> <em>Kansas home health agency</em><br>96 miles, 1 hr 36 min drive <span class="gap gap-red gap-bold gap-xl">+4.7x further away</span></p>
+      </div>
+    </div>
+    <details class="more">
+      <summary>See all health care options</summary>
+      <table class="htable">
+        <thead><tr><th scope="col">Service</th><th scope="col">Nearest</th><th scope="col">Next nearest</th></tr></thead>
+        <tbody>
+<tr><th scope="row">Inpatient psychiatric care</th><td>Great Plains Health<span class="sub">105 miles, 1 hr 45 min</span></td><td class="next">Richard Young Behavioral Health (CHI)<span class="sub">166 miles, 2 hr 46 min <span class="gap gap-bold gap-xl">+58% further away</span></span></td></tr>
+<tr><th scope="row">Stroke center</th><td>Great Plains Health<span class="sub">105 miles, 1 hr 45 min</span></td><td class="next">Kearney Regional Medical Center<span class="sub">164 miles, 2 hr 44 min <span class="gap gap-bold gap-l">+56% further away</span></span></td></tr>
+<tr><th scope="row">Chemotherapy</th><td>Community Hospital<span class="sub">21 miles, 21 min</span></td><td class="next">Dundy County Hospital<span class="sub">67 miles, 1 hr 7 min <span class="gap gap-red gap-bold gap-l">+3.2x further away</span></span></td></tr>
+<tr><th scope="row">Mammography</th><td>Community Hospital<span class="sub">21 miles, 21 min</span></td><td class="next">Tri Valley Health System<span class="sub">59 miles, 59 min <span class="gap gap-red gap-bold gap-l">+2.9x further away</span></span></td></tr>
+<tr><th scope="row">CT scan</th><td>Community Hospital<span class="sub">21 miles, 21 min</span></td><td class="next">Tri Valley Health System<span class="sub">59 miles, 59 min <span class="gap gap-red gap-bold gap-l">+2.9x further away</span></span></td></tr>
+<tr><th scope="row">Inpatient surgery</th><td>Community Hospital<span class="sub">21 miles, 21 min</span></td><td class="next">Tri Valley Health System<span class="sub">59 miles, 59 min <span class="gap gap-red gap-bold gap-l">+2.9x further away</span></span></td></tr>
+<tr><th scope="row">MRI</th><td>Community Hospital<span class="sub">21 miles, 21 min</span></td><td class="next">Tri Valley Health System<span class="sub">59 miles, 59 min <span class="gap gap-red gap-bold gap-l">+2.9x further away</span></span></td></tr>
+<tr><th scope="row">Trauma center</th><td>Community Hospital<span class="sub">21 miles, 21 min</span></td><td class="next">Tri Valley Health System<span class="sub">59 miles, 59 min <span class="gap gap-red gap-bold gap-l">+2.9x further away</span></span></td></tr>
+<tr><th scope="row">Birthing hospital</th><td>Community Hospital<span class="sub">21 miles, 21 min</span></td><td class="next">Tri Valley Health System<span class="sub">59 miles, 59 min <span class="gap gap-red gap-bold gap-l">+2.9x further away</span></span></td></tr>
+<tr><th scope="row">Outpatient surgery</th><td>Community Hospital<span class="sub">21 miles, 21 min</span></td><td class="next"><em>Kansas hospital</em><span class="sub">53 miles, 53 min <span class="gap gap-red gap-bold gap-l">+2.5x further away</span></span></td></tr>
+<tr><th scope="row">Emergency care</th><td>Community Hospital<span class="sub">21 miles, 21 min</span></td><td class="next"><em>Kansas hospital</em><span class="sub">53 miles, 53 min <span class="gap gap-red gap-bold gap-l">+2.5x further away</span></span></td></tr>
+<tr><th scope="row">Cardiac catheterization</th><td>Great Plains Health<span class="sub">105 miles, 1 hr 45 min</span></td><td class="next">Phelps Memorial Health Center<span class="sub">133 miles, 2 hr 13 min <span class="gap gap-bold">+27% further away</span></span></td></tr>
+<tr><th scope="row">Safety net primary care</th><td>Trenton Regional Medical Center<span class="sub">17 miles, 17 min</span></td><td class="next">Quality Healthcare Clinic (Stratton)<span class="sub">36 miles, 36 min <span class="gap gap-red gap-bold">+2.1x further away</span></span></td></tr>
+<tr><th scope="row">Newborn intensive care (NICU)</th><td>Kearney Regional Medical Center<span class="sub">164 miles, 2 hr 44 min</span></td><td class="next">CHI Health Good Samaritan<span class="sub">167 miles, 2 hr 47 min <span class="gap">+2% further away</span></span></td></tr>
+<tr><th scope="row">Outpatient physical therapy</th><td><em>Physical therapy clinic</em><span class="sub">17 miles, 17 min</span></td><td class="next">Community Hospital<span class="sub">21 miles, 21 min</span></td></tr>
+<tr><th scope="row">Intensive care (ICU)</th><td><em>Kansas hospital</em><span class="sub">102 miles, 1 hr 42 min</span></td><td class="next">Great Plains Health<span class="sub">105 miles, 1 hr 45 min</span></td></tr>
+<tr><th scope="row">Short-term rehab</th><td><em>Rehab facility/SNF</em><span class="sub">18 miles, 18 min</span></td><td class="next">Community Hospital<span class="sub">21 miles, 21 min</span></td></tr>
+<tr><th scope="row">Dialysis</th><td><em>Dialysis center</em><span class="sub">18 miles, 18 min</span></td><td class="next"><em>Dialysis center</em><span class="sub">105 miles, 1 hr 45 min</span></td></tr>
+<tr><th scope="row">Nursing facility</th><td><em>Nursing facility</em><span class="sub">18 miles, 18 min</span></td><td class="next"><em>Nursing facility</em><span class="sub">53 miles, 53 min</span></td></tr>
+<tr><th scope="row">Assisted living</th><td><em>Assisted living facility</em><span class="sub">18 miles, 18 min</span></td><td class="next"><em>Assisted living facility</em><span class="sub">20 miles, 20 min</span></td></tr>
+<tr><th scope="row">Retail pharmacy</th><td><em>Retail pharmacy</em><span class="sub">17 miles, 17 min</span></td><td class="next"><em>Retail pharmacy</em><span class="sub">17 miles, 17 min</span></td></tr>
+        </tbody>
+      </table>
+    </details>
+    <p class="src">Driving distance is estimated as 1.7 times the straight-line distance from the center of where Culbertson residents live. Drive time assumes 60 miles per hour. Only Nebraska hospitals are named. Other providers, such as clinics, pharmacies, nursing facilities, and hospitals in other states, are listed by type only. Highlighted services are those where a hospital is the closest or next-closest option, with the longest trip to the next option shown first. In an emergency, call 911: emergency crews may take patients to a different hospital.</p>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p class="emergency">In an emergency, call 911.</p>
+  <ul class="flinks">
+    <li><a href="../about.html">About and methodology</a></li>
+    <li><a href="../data_sources.html">Data sources</a></li>
+    <li><a href="../report_error.html">Report an error</a></li>
+    <li>Data last updated: November 2026</li>
+  </ul>
+  <p class="attrib">
+    <img class="logo-light" src="assets/nha_logo_blue.png" alt="">
+    <img class="logo-dark" src="assets/nha_logo_white.png" alt="">
+    Published by the Nebraska Hospital Association, 134 S 13th Street, Suite 800, Lincoln, NE 68508. This site provides general information and is not medical advice.
+  </p>
+</div></footer>
+
+</body>
+</html>

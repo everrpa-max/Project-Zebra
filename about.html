@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About and methodology | Nebraska Community Hospital Profiles</title>
+<style>
+:root{
+  color-scheme: light;
+  --navy:#1B2C4E; --text:#2A3242; --muted:#5A6271; --page:#FFFFFF; --panel:#F1F2F4;
+  --border:#8E959F; --faint:#CDD1D6; --link:#1B4F8A; --hl-line:#1B2C4E;
+}
+.logo-dark{display:none !important}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --navy:#C9D6EE; --text:#E3E6EB; --muted:#A3AAB5; --page:#15181D; --panel:#1E2228;
+    --border:#6E7682; --faint:#3A4049; --link:#8EC3F0; --hl-line:#5CCBEC;
+  }
+  .logo-light{display:none !important}
+  .logo-dark{display:block !important}
+}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;background:var(--page);color:var(--text);
+  font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif;line-height:1.5}
+h1,h2,h3{font-family:Arial,Helvetica,sans-serif;color:var(--navy)}
+h1{font-size:1.7rem;line-height:1.2;margin:0 0 10px}
+h2{font-size:1.15rem;margin:26px 0 6px}
+a{color:var(--link)}
+a:focus-visible{outline:2px solid var(--hl-line);outline-offset:2px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--faint)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:12px}
+.sitename{font-family:Arial,Helvetica,sans-serif;font-weight:bold;color:var(--navy);font-size:1.05rem;text-decoration:none}
+.by{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted)}
+.by img{height:16px;width:auto;display:block}
+main{padding-top:22px;padding-bottom:36px}
+.back{font-size:.9rem;margin:0 0 14px}
+.lede{max-width:72ch;font-size:1.05rem;margin:0 0 16px}
+.prose{max-width:72ch}
+.prose li{margin-bottom:4px}
+.prose table{border-collapse:collapse;margin:8px 0 14px;font-size:.95rem}
+.prose th,.prose td{border-bottom:1px solid var(--faint);padding:5px 14px 5px 0;text-align:left;vertical-align:top}
+.note{background:var(--panel);border-left:3px solid var(--border);padding:8px 12px;max-width:72ch}
+ul.cols{list-style:none;margin:0;padding:0;columns:4 220px;column-gap:28px}
+ul.cols li{break-inside:avoid;padding:2px 0}
+.pop{color:var(--muted);font-size:.85rem;white-space:nowrap}
+footer{border-top:1px solid var(--faint);font-size:.85rem;color:var(--muted)}
+footer .wrap{padding-top:14px;padding-bottom:20px}
+footer ul{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px}
+footer p{margin:4px 0}
+@media (max-width:600px){ .wrap{padding:0 14px} h1{font-size:1.4rem} .by span{display:none} }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="sitename" href="nha_landing.html">Nebraska Community Hospital Profiles</a>
+  <span class="by"><span>From the</span>
+    <img class="logo-light" src="assets/nha_logo_blue.png" alt="Nebraska Hospital Association">
+    <img class="logo-dark" src="assets/nha_logo_white.png" alt="Nebraska Hospital Association">
+  </span>
+</div></header>
+
+<main class="wrap">
+  <p class="back"><a href="nha_landing.html">&larr; Back to the map and search</a></p>
+  <h1>About and methodology</h1>
+<div class="prose">
+<p class="lede">These profiles show, for every Nebraska county, town, ZIP code area and legislative or congressional district, how far residents are from hospital and other health services, how much they depend on a single hospital, and who lives there.</p>
+
+<h2>What each profile shows</h2>
+<ul>
+  <li><strong>Nearest and next-nearest provider</strong> for each service line, with road miles and drive time.</li>
+  <li><strong>How much further the next option is.</strong> A large gap means the community depends heavily on its nearest provider.</li>
+  <li><strong>Who lives there:</strong> age, income, insurance, disability, language and vehicle access, and whether the population is growing or shrinking.</li>
+</ul>
+
+<h2>How distance and drive time are measured</h2>
+<ul>
+  <li>For a small area (most counties, towns and ZIP code areas) distance is measured from the centre of where residents live: the average location of its 2020 Census blocks, weighted by population.</li>
+  <li>For large areas and districts, distance is measured separately from every populated Census block and averaged across residents.</li>
+  <li>Straight-line miles are converted to road miles by multiplying by 1.7067, a published adjustment for the West North Central region (HCUP/AHRQ).</li>
+  <li>Drive time assumes 60 miles per hour, or 30 miles per hour in Douglas, Sarpy and Lancaster counties.</li>
+  <li>Providers in the same building count as one location, so the next-nearest option is always somewhere else.</li>
+</ul>
+<p>These are estimates for comparing communities. They are not turn-by-turn directions, and they do not account for weather, road closures or how a patient would actually be routed.</p>
+
+<h2>Which providers are counted</h2>
+<ul>
+  <li><strong>Hospital services</strong> (emergency care, surgery, intensive care, and others) are counted when a hospital's Medicare cost reports show the service in at least two of its last three reporting years.</li>
+  <li><strong>Other providers</strong> (clinics, home health, hospice, dialysis, nursing facilities, pharmacies, physical therapy, mammography, assisted living) come from federal and state rosters, checked and corrected by NHA staff.</li>
+  <li><strong>Facilities that are not open to everyone are left out</strong> of the nearest and next-nearest results: children's hospitals, state psychiatric facilities, military and veterans facilities, and school-based clinics.</li>
+  <li>Being listed means a provider offers the service. It does not mean it has an opening, accepts a particular insurance plan, or is the right place for a particular patient.</li>
+</ul>
+
+<h2>Providers in other states</h2>
+<p>People near the state line often get care across it, so providers in neighbouring states are included where a reliable national source exists. They are shown by state and type, for example &ldquo;Iowa hospital&rdquo;, rather than by name. For some services there is no reliable national source, so only Nebraska providers are shown: pharmacies, assisted living, trauma centers, stroke centers, labor and delivery, CT, MRI and chemotherapy. For these, a border community's true nearest option may be closer than the profile shows.</p>
+
+<h2>Districts: residents who depend on one hospital</h2>
+<p>District pages count residents as dependent on a single hospital for a service when their nearest option is a hospital and the next option either adds at least 30 minutes, or adds at least 15 minutes and at least doubles the trip.</p>
+
+<h2>Population figures</h2>
+<ul>
+  <li>Figures come from the Census Bureau's American Community Survey for 2020&ndash;2024.</li>
+  <li>Survey results for very small places are imprecise. For areas with fewer than 2,500 residents, the profile shows an NHA estimate that blends the area's own survey result with the result for similar small areas in the same local health department district. The fewer the residents, the more weight the wider area gets.</li>
+  <li>Population for areas under 2,500 is the 2020 Census count, and the trend is the change since the 2010 Census. For larger areas the trend compares the 2020&ndash;2024 survey with 2010&ndash;2014, and is shown only when the change is larger than the survey's margin of error.</li>
+  <li>A figure marked for caution has a wide margin of error.</li>
+  <li>Neighborhoods (Omaha and Lincoln) are not areas the Census Bureau reports on. Their figures are added up from the smallest areas it does report (block groups, or census tracts where that is the finest level), sharing out any area the boundary cuts through by where its residents or homes are. The same rules as for towns and ZIP codes then apply. Tested on towns and ZIP codes, this method reproduces the published figures closely, usually to within a fraction of a percentage point.</li>
+</ul>
+
+<h2>Corrections</h2>
+<p>If something looks wrong for your community, please <a href="report_error.html">tell us</a>.</p>
+</div>
+
+</main>
+
+<footer><div class="wrap">
+  <p><strong>In an emergency, call 911.</strong></p>
+  <ul>
+    <li><a href="about.html">About and methodology</a></li>
+    <li><a href="data_sources.html">Data sources</a></li>
+    <li><a href="report_error.html">Report an error</a></li>
+  </ul>
+  <p>Published by the Nebraska Hospital Association, 134 S 13th Street, Suite 800, Lincoln, NE 68508. This site provides general information and is not medical advice.</p>
+</div></footer>
+</body>
+</html>

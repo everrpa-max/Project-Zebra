@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report an error | Nebraska Community Hospital Profiles</title>
+<style>
+:root{
+  color-scheme: light;
+  --navy:#1B2C4E; --text:#2A3242; --muted:#5A6271; --page:#FFFFFF; --panel:#F1F2F4;
+  --border:#8E959F; --faint:#CDD1D6; --link:#1B4F8A; --hl-line:#1B2C4E;
+}
+.logo-dark{display:none !important}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --navy:#C9D6EE; --text:#E3E6EB; --muted:#A3AAB5; --page:#15181D; --panel:#1E2228;
+    --border:#6E7682; --faint:#3A4049; --link:#8EC3F0; --hl-line:#5CCBEC;
+  }
+  .logo-light{display:none !important}
+  .logo-dark{display:block !important}
+}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;background:var(--page);color:var(--text);
+  font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif;line-height:1.5}
+h1,h2,h3{font-family:Arial,Helvetica,sans-serif;color:var(--navy)}
+h1{font-size:1.7rem;line-height:1.2;margin:0 0 10px}
+h2{font-size:1.15rem;margin:26px 0 6px}
+a{color:var(--link)}
+a:focus-visible{outline:2px solid var(--hl-line);outline-offset:2px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--faint)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:12px}
+.sitename{font-family:Arial,Helvetica,sans-serif;font-weight:bold;color:var(--navy);font-size:1.05rem;text-decoration:none}
+.by{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted)}
+.by img{height:16px;width:auto;display:block}
+main{padding-top:22px;padding-bottom:36px}
+.back{font-size:.9rem;margin:0 0 14px}
+.lede{max-width:72ch;font-size:1.05rem;margin:0 0 16px}
+.prose{max-width:72ch}
+.prose li{margin-bottom:4px}
+.prose table{border-collapse:collapse;margin:8px 0 14px;font-size:.95rem}
+.prose th,.prose td{border-bottom:1px solid var(--faint);padding:5px 14px 5px 0;text-align:left;vertical-align:top}
+.note{background:var(--panel);border-left:3px solid var(--border);padding:8px 12px;max-width:72ch}
+ul.cols{list-style:none;margin:0;padding:0;columns:4 220px;column-gap:28px}
+ul.cols li{break-inside:avoid;padding:2px 0}
+.pop{color:var(--muted);font-size:.85rem;white-space:nowrap}
+footer{border-top:1px solid var(--faint);font-size:.85rem;color:var(--muted)}
+footer .wrap{padding-top:14px;padding-bottom:20px}
+footer ul{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px}
+footer p{margin:4px 0}
+@media (max-width:600px){ .wrap{padding:0 14px} h1{font-size:1.4rem} .by span{display:none} }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="sitename" href="nha_landing.html">Nebraska Community Hospital Profiles</a>
+  <span class="by"><span>From the</span>
+    <img class="logo-light" src="assets/nha_logo_blue.png" alt="Nebraska Hospital Association">
+    <img class="logo-dark" src="assets/nha_logo_white.png" alt="Nebraska Hospital Association">
+  </span>
+</div></header>
+
+<main class="wrap">
+  <p class="back"><a href="nha_landing.html">&larr; Back to the map and search</a></p>
+  <h1>Report an error</h1>
+<div class="prose">
+<p class="lede">Provider lists change constantly, and some of our sources lag behind. If a profile shows a provider that has closed, misses one that exists, or puts one in the wrong place, we want to know.</p>
+
+<h2>What to send</h2>
+<ul>
+  <li>The community or district whose profile is wrong (a link to the page is ideal).</li>
+  <li>The service line, for example dialysis or outpatient physical therapy.</li>
+  <li>What is wrong, and what is correct: the provider's name, street address, and whether it is open to the general public.</li>
+  <li>How you know, if you can share it: you work there, a recent announcement, a state licence record.</li>
+</ul>
+
+<h2>Where to send it</h2>
+<p class="note">Email NHA Data Support at <a href="mailto:NHA-Data-Support@nebraskahospitals.org?subject=Community%20Hospital%20Profiles%20correction">NHA-Data-Support@nebraskahospitals.org</a>.</p>
+
+<h2>What happens next</h2>
+<p>We check each report against licensure and federal records. Confirmed corrections appear the next time the profiles are refreshed; the date of the latest refresh is at the bottom of the home page.</p>
+</div>
+
+</main>
+
+<footer><div class="wrap">
+  <p><strong>In an emergency, call 911.</strong></p>
+  <ul>
+    <li><a href="about.html">About and methodology</a></li>
+    <li><a href="data_sources.html">Data sources</a></li>
+    <li><a href="report_error.html">Report an error</a></li>
+  </ul>
+  <p>Published by the Nebraska Hospital Association, 134 S 13th Street, Suite 800, Lincoln, NE 68508. This site provides general information and is not medical advice.</p>
+</div></footer>
+</body>
+</html>
