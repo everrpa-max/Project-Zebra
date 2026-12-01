@@ -319,22 +319,22 @@ tbody th{font-weight:normal}
     <h2>Nearest Health Care Options</h2>
     <div class="hcs">
       <div class="hc">
-        <h3>Nearest radiation therapy</h3>
-        <p class="hc-name">Faith Health</p>
-        <p class="hc-dist"><strong>45 miles</strong> <span>45 min drive</span></p>
-        <p class="hc-next"><span class="hc-nextlbl">Next nearest:</span> Columbus Community Hospital<br>98 miles, 1 hr 38 min drive <span class="gap gap-red gap-bold gap-l">+2.2x further away</span></p>
-      </div>
-      <div class="hc">
         <h3>Nearest home health</h3>
         <p class="hc-name">Providence Medical Center Home Health</p>
         <p class="hc-dist"><strong>under 1 mile</strong> <span>1 min drive</span></p>
         <p class="hc-next"><span class="hc-nextlbl">Next nearest:</span> Faith Health Home Health<br>45 miles, 45 min drive <span class="gap gap-red gap-bold gap-l">+52.4x further away</span></p>
       </div>
       <div class="hc">
-        <h3>Nearest hospice</h3>
-        <p class="hc-name">Providence Hospice</p>
-        <p class="hc-dist"><strong>under 1 mile</strong> <span>1 min drive</span></p>
-        <p class="hc-next"><span class="hc-nextlbl">Next nearest:</span> Faith Health Hospice<br>45 miles, 45 min drive <span class="gap gap-red gap-bold gap-l">+52.4x further away</span></p>
+        <h3>Nearest intensive care (ICU)</h3>
+        <p class="hc-name">Providence Medical Center</p>
+        <p class="hc-dist"><strong>1 mile</strong> <span>1 min drive</span></p>
+        <p class="hc-next"><span class="hc-nextlbl">Next nearest:</span> Faith Health<br>45 miles, 45 min drive <span class="gap gap-red gap-bold gap-l">+43.8x further away</span></p>
+      </div>
+      <div class="hc">
+        <h3>Nearest stroke center</h3>
+        <p class="hc-name">Providence Medical Center</p>
+        <p class="hc-dist"><strong>1 mile</strong> <span>1 min drive</span></p>
+        <p class="hc-next"><span class="hc-nextlbl">Next nearest:</span> Faith Health<br>45 miles, 45 min drive <span class="gap gap-red gap-bold gap-l">+43.8x further away</span></p>
       </div>
     </div>
     <details class="more">
@@ -342,12 +342,10 @@ tbody th{font-weight:normal}
       <table class="htable">
         <thead><tr><th scope="col">Service</th><th scope="col">Nearest</th><th scope="col">Next nearest</th></tr></thead>
         <tbody>
-<tr><th scope="row">Intensive care (ICU)</th><td>Providence Medical Center<span class="sub">1 mile, 1 min</span></td><td class="next">Faith Health<span class="sub">45 miles, 45 min <span class="gap gap-red gap-bold gap-l">+43.8x further away</span></span></td></tr>
-<tr><th scope="row">Inpatient psychiatric care</th><td>Methodist Fremont Health<span class="sub">103 miles, 1 hr 43 min</span></td><td class="next">CHI Health Immanuel<span class="sub">139 miles, 2 hr 19 min <span class="gap gap-bold gap-l">+34% further away</span></span></td></tr>
-<tr><th scope="row">Stroke center</th><td>Methodist Fremont Health<span class="sub">103 miles, 1 hr 43 min</span></td><td class="next">Methodist Women&#x27;s Hospital<span class="sub">134 miles, 2 hr 14 min <span class="gap gap-bold gap-l">+30% further away</span></span></td></tr>
+<tr><th scope="row">Hospice</th><td>Providence Hospice<span class="sub">under 1 mile, 1 min</span></td><td class="next"><em>Hospice provider</em><span class="sub">45 miles, 45 min <span class="gap gap-red gap-bold gap-l">+52.2x further away</span></span></td></tr>
+<tr><th scope="row">Chemotherapy</th><td>Providence Medical Center<span class="sub">1 mile, 1 min</span></td><td class="next"><em>Solo practitioner</em><span class="sub">45 miles, 45 min <span class="gap gap-red gap-bold gap-l">+43.7x further away</span></span></td></tr>
 <tr><th scope="row">Outpatient surgery</th><td>Providence Medical Center<span class="sub">1 mile, 1 min</span></td><td class="next">Pender Community Health<span class="sub">31 miles, 31 min <span class="gap gap-red gap-bold gap-l">+30.3x further away</span></span></td></tr>
 <tr><th scope="row">Mammography</th><td>Providence Medical Center<span class="sub">1 mile, 1 min</span></td><td class="next">Pender Community Health<span class="sub">31 miles, 31 min <span class="gap gap-red gap-bold gap-l">+30.3x further away</span></span></td></tr>
-<tr><th scope="row">Chemotherapy</th><td>Providence Medical Center<span class="sub">1 mile, 1 min</span></td><td class="next">Pender Community Health<span class="sub">31 miles, 31 min <span class="gap gap-red gap-bold gap-l">+30.3x further away</span></span></td></tr>
 <tr><th scope="row">CT scan</th><td>Providence Medical Center<span class="sub">1 mile, 1 min</span></td><td class="next">Pender Community Health<span class="sub">31 miles, 31 min <span class="gap gap-red gap-bold gap-l">+30.3x further away</span></span></td></tr>
 <tr><th scope="row">Emergency care</th><td>Providence Medical Center<span class="sub">1 mile, 1 min</span></td><td class="next">Pender Community Health<span class="sub">31 miles, 31 min <span class="gap gap-red gap-bold gap-l">+30.3x further away</span></span></td></tr>
 <tr><th scope="row">Inpatient surgery</th><td>Providence Medical Center<span class="sub">1 mile, 1 min</span></td><td class="next">Pender Community Health<span class="sub">31 miles, 31 min <span class="gap gap-red gap-bold gap-l">+30.3x further away</span></span></td></tr>
@@ -355,10 +353,12 @@ tbody th{font-weight:normal}
 <tr><th scope="row">Trauma center</th><td>Providence Medical Center<span class="sub">1 mile, 1 min</span></td><td class="next">Pender Community Health<span class="sub">31 miles, 31 min <span class="gap gap-red gap-bold gap-l">+30.3x further away</span></span></td></tr>
 <tr><th scope="row">Birthing hospital</th><td>Providence Medical Center<span class="sub">1 mile, 1 min</span></td><td class="next">Pender Community Health<span class="sub">31 miles, 31 min <span class="gap gap-red gap-bold gap-l">+30.3x further away</span></span></td></tr>
 <tr><th scope="row">Cardiac catheterization</th><td>Faith Health<span class="sub">45 miles, 45 min</span></td><td class="next"><em>Iowa hospital</em><span class="sub">63 miles, 1 hr 3 min <span class="gap gap-bold">+40% further away</span></span></td></tr>
+<tr><th scope="row">Newborn intensive care (NICU)</th><td>Faith Health<span class="sub">45 miles, 45 min</span></td><td class="next"><em>Iowa hospital</em><span class="sub">63 miles, 1 hr 3 min <span class="gap gap-bold">+40% further away</span></span></td></tr>
+<tr><th scope="row">Inpatient psychiatric care</th><td>Faith Health<span class="sub">45 miles, 45 min</span></td><td class="next"><em>Iowa hospital</em><span class="sub">62 miles, 1 hr 2 min <span class="gap gap-bold">+38% further away</span></span></td></tr>
+<tr><th scope="row">Radiation therapy</th><td>Faith Health<span class="sub">45 miles, 45 min</span></td><td class="next"><em>Iowa hospital</em><span class="sub">61 miles, 1 hr 1 min <span class="gap gap-bold">+37% further away</span></span></td></tr>
 <tr><th scope="row">Safety net primary care</th><td>Emerson Medical Clinic<span class="sub">26 miles, 26 min</span></td><td class="next">Franciscan Healthcare Wisner Clinic<span class="sub">30 miles, 30 min <span class="gap">+15% further away</span></span></td></tr>
 <tr><th scope="row">Short-term rehab</th><td>Providence Medical Center<span class="sub">1 mile, 1 min</span></td><td class="next"><em>Rehab facility/SNF</em><span class="sub">1 mile, 1 min <span class="gap">+17% further away</span></span></td></tr>
-<tr><th scope="row">Newborn intensive care (NICU)</th><td><em>Iowa hospital</em><span class="sub">63 miles, 1 hr 3 min</span></td><td class="next">Methodist Women&#x27;s Hospital<span class="sub">134 miles, 2 hr 14 min</span></td></tr>
-<tr><th scope="row">Retail pharmacy</th><td><em>Retail pharmacy</em><span class="sub">under 1 mile, under 1 min</span></td><td class="next">Providence Community Pharmacy<span class="sub">1 mile, 1 min</span></td></tr>
+<tr><th scope="row">Retail pharmacy</th><td><em>Retail pharmacy</em><span class="sub">under 1 mile, under 1 min</span></td><td class="next">Providence Community Pharmacy<span class="sub">under 1 mile, 1 min</span></td></tr>
 <tr><th scope="row">Outpatient physical therapy</th><td><em>Physical therapy clinic</em><span class="sub">under 1 mile, 1 min</span></td><td class="next">Providence Medical Center<span class="sub">1 mile, 1 min</span></td></tr>
 <tr><th scope="row">Nursing facility</th><td><em>Nursing facility</em><span class="sub">1 mile, 1 min</span></td><td class="next"><em>Nursing facility</em><span class="sub">13 miles, 13 min</span></td></tr>
 <tr><th scope="row">Dialysis</th><td><em>Dialysis center</em><span class="sub">44 miles, 44 min</span></td><td class="next"><em>Dialysis center</em><span class="sub">47 miles, 47 min</span></td></tr>

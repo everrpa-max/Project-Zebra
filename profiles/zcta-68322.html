@@ -319,12 +319,6 @@ tbody th{font-weight:normal}
     <h2>Nearest Health Care Options</h2>
     <div class="hcs">
       <div class="hc">
-        <h3>Nearest trauma center</h3>
-        <p class="hc-name">Thayer County Health Services</p>
-        <p class="hc-dist"><strong>21 miles</strong> <span>21 min drive</span></p>
-        <p class="hc-next"><span class="hc-nextlbl">Next nearest:</span> Crete Area Medical Center<br>67 miles, 1 hr 7 min drive <span class="gap gap-red gap-bold gap-l">+3.2x further away</span></p>
-      </div>
-      <div class="hc">
         <h3>Nearest home health</h3>
         <p class="hc-name">Jefferson Community Home Health</p>
         <p class="hc-dist"><strong>41 miles</strong> <span>41 min drive</span></p>
@@ -336,6 +330,12 @@ tbody th{font-weight:normal}
         <p class="hc-dist"><strong>under 1 mile</strong> <span>under 1 min drive</span></p>
         <p class="hc-next"><span class="hc-nextlbl">Next nearest:</span> Hebron Medical Clinic<br>21 miles, 21 min drive <span class="gap gap-red gap-bold">+60.5x further away</span></p>
       </div>
+      <div class="hc">
+        <h3>Nearest trauma center</h3>
+        <p class="hc-name">Thayer County Health Services</p>
+        <p class="hc-dist"><strong>21 miles</strong> <span>21 min drive</span></p>
+        <p class="hc-next"><span class="hc-nextlbl">Next nearest:</span> Jefferson Community Health &amp; Life<br>41 miles, 41 min drive <span class="gap gap-bold">+98% further away</span></p>
+      </div>
     </div>
     <details class="more">
       <summary>See all health care options</summary>
@@ -343,11 +343,12 @@ tbody th{font-weight:normal}
         <thead><tr><th scope="col">Service</th><th scope="col">Nearest</th><th scope="col">Next nearest</th></tr></thead>
         <tbody>
 <tr><th scope="row">Inpatient psychiatric care</th><td>Mary Lanning Healthcare<span class="sub">80 miles, 1 hr 20 min</span></td><td class="next">Bryan Medical Center<span class="sub">98 miles, 1 hr 38 min <span class="gap gap-bold">+23% further away</span></span></td></tr>
-<tr><th scope="row">Stroke center</th><td>Mary Lanning Healthcare<span class="sub">80 miles, 1 hr 20 min</span></td><td class="next">Bryan Medical Center<span class="sub">98 miles, 1 hr 38 min <span class="gap gap-bold">+23% further away</span></span></td></tr>
 <tr><th scope="row">Cardiac catheterization</th><td>Mary Lanning Healthcare<span class="sub">80 miles, 1 hr 20 min</span></td><td class="next">Grand Island Regional Medical Center<span class="sub">98 miles, 1 hr 38 min <span class="gap gap-bold">+23% further away</span></span></td></tr>
-<tr><th scope="row">Intensive care (ICU)</th><td>Brodstone Healthcare<span class="sub">58 miles, 58 min</span></td><td class="next">Beatrice Community Hospital<span class="sub">73 miles, 1 hr 13 min <span class="gap gap-bold">+26% further away</span></span></td></tr>
+<tr><th scope="row">Newborn intensive care (NICU)</th><td>Mary Lanning Healthcare<span class="sub">80 miles, 1 hr 20 min</span></td><td class="next">Grand Island Regional Medical Center<span class="sub">98 miles, 1 hr 38 min <span class="gap gap-bold">+23% further away</span></span></td></tr>
+<tr><th scope="row">Stroke center</th><td>Mary Lanning Healthcare<span class="sub">80 miles, 1 hr 20 min</span></td><td class="next">Grand Island Regional Medical Center<span class="sub">98 miles, 1 hr 38 min <span class="gap gap-bold">+23% further away</span></span></td></tr>
 <tr><th scope="row">Radiation therapy</th><td>Mary Lanning Healthcare<span class="sub">80 miles, 1 hr 20 min</span></td><td class="next"><em>Hospital</em><span class="sub">92 miles, 1 hr 32 min <span class="gap">+15% further away</span></span></td></tr>
 <tr><th scope="row">Dialysis</th><td>York General Dialysis Services<span class="sub">65 miles, 1 hr 5 min</span></td><td class="next"><em>Dialysis center</em><span class="sub">73 miles, 1 hr 13 min <span class="gap">+13% further away</span></span></td></tr>
+<tr><th scope="row">Intensive care (ICU)</th><td>Beatrice Community Hospital<span class="sub">73 miles, 1 hr 13 min</span></td><td class="next">Mary Lanning Healthcare<span class="sub">80 miles, 1 hr 20 min <span class="gap">+9% further away</span></span></td></tr>
 <tr><th scope="row">Retail pharmacy</th><td>Thayer County Pharmacy<span class="sub">20 miles, 20 min</span></td><td class="next"><em>Retail pharmacy</em><span class="sub">23 miles, 23 min <span class="gap">+16% further away</span></span></td></tr>
 <tr><th scope="row">Outpatient surgery</th><td>Thayer County Health Services<span class="sub">21 miles, 21 min</span></td><td class="next">Fillmore County Hospital<span class="sub">23 miles, 23 min <span class="gap">+9% further away</span></span></td></tr>
 <tr><th scope="row">Outpatient physical therapy</th><td>Thayer County Health Services<span class="sub">21 miles, 21 min</span></td><td class="next">Fillmore County Hospital<span class="sub">23 miles, 23 min <span class="gap">+9% further away</span></span></td></tr>
@@ -358,7 +359,6 @@ tbody th{font-weight:normal}
 <tr><th scope="row">Inpatient surgery</th><td>Thayer County Health Services<span class="sub">21 miles, 21 min</span></td><td class="next">Fillmore County Hospital<span class="sub">23 miles, 23 min <span class="gap">+9% further away</span></span></td></tr>
 <tr><th scope="row">MRI</th><td>Thayer County Health Services<span class="sub">21 miles, 21 min</span></td><td class="next">Fillmore County Hospital<span class="sub">23 miles, 23 min <span class="gap">+9% further away</span></span></td></tr>
 <tr><th scope="row">Birthing hospital</th><td>Thayer County Health Services<span class="sub">21 miles, 21 min</span></td><td class="next">Fillmore County Hospital<span class="sub">23 miles, 23 min <span class="gap">+9% further away</span></span></td></tr>
-<tr><th scope="row">Newborn intensive care (NICU)</th><td>Grand Island Regional Medical Center<span class="sub">98 miles, 1 hr 38 min</span></td><td class="next">Bryan Medical Center<span class="sub">98 miles, 1 hr 38 min <span class="gap">+0% further away</span></span></td></tr>
 <tr><th scope="row">Short-term rehab</th><td><em>Rehab facility/SNF</em><span class="sub">21 miles, 21 min</span></td><td class="next">Thayer County Health Services<span class="sub">21 miles, 21 min</span></td></tr>
 <tr><th scope="row">Hospice</th><td><em>Hospice provider</em><span class="sub">64 miles, 1 hr 4 min</span></td><td class="next"><em>Hospice provider</em><span class="sub">74 miles, 1 hr 14 min</span></td></tr>
 <tr><th scope="row">Assisted living</th><td><em>Assisted living facility</em><span class="sub">20 miles, 20 min</span></td><td class="next"><em>Assisted living facility</em><span class="sub">23 miles, 23 min</span></td></tr>
